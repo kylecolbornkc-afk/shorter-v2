@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shorter Hawks Wrestling — Travel &amp; Budget Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2A4A;
+    --royal:#1B447C;
+    --royal-light:#2C5D9E;
+    --gold:#C9A227;
+    --gold-light:#E7C860;
+    --paper:#F4F6FA;
+    --panel:#FFFFFF;
+    --line:#DCE2EC;
+    --ink:#16233A;
+    --ink-soft:#5B6472;
+    --danger:#B3261E;
+    --danger-bg:#FBEAE9;
+    --ok:#1E6B4D;
+    --ok-bg:#E7F3EC;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1400px;margin:0 auto;padding:0 20px 60px;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--royal) 100%);
+    color:#fff;
+    padding:28px 20px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.top::after{
+    content:"";
+    position:absolute;
+    right:-60px;top:-60px;
+    width:220px;height:220px;
+    border:3px solid rgba(255,255,255,.10);
+    border-radius:50%;
+  }
+  header.top::before{
+    content:"";
+    position:absolute;
+    right:20px;bottom:-90px;
+    width:180px;height:180px;
+    border:3px solid rgba(201,162,39,.18);
+    border-radius:50%;
+  }
+  .top-inner{max-width:1400px;margin:0 auto;position:relative;z-index:1;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold-light);margin:0 0 6px;
+  }
+  h1{
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    font-size:clamp(26px,4vw,40px);
+    margin:0 0 4px;
+    border-left:5px solid var(--gold);
+    padding-left:14px;
+  }
+  .sub{
+    font-family:'Inter',sans-serif;
+    color:#D7E1F2;
+    font-size:14px;
+    margin:0 0 22px 19px;
+  }
+
+  /* Scoreboard */
+  .scoreboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    margin-top:6px;
+  }
+  .score-cell{
+    background:rgba(15,42,74,.55);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  .score-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:#A9BEDB;margin-bottom:6px;
+  }
+  .score-value{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:22px;
+    color:var(--gold-light);
+    letter-spacing:.02em;
+  }
+  .score-value.small{font-size:16px;}
+  .score-cell.remaining .score-value.pos{color:#8FE3B4;}
+  .score-cell.remaining .score-value.neg{color:#F3A5A0;}
+
+  /* ---------- Settings panel ---------- */
+  .settings{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-top:-26px;
+    position:relative;
+    z-index:2;
+    padding:16px 18px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px 22px;
+    box-shadow:0 8px 24px rgba(15,42,74,.10);
+  }
+  .field label{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+  }
+  .field input, .field select{
+    width:100%;
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--royal-light);
+    outline-offset:1px;
+  }
+  .field .hint{font-size:11px;color:var(--ink-soft);margin-top:4px;}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    margin:26px 0 12px;
+  }
+  .toolbar-left{display:flex;gap:8px;flex-wrap:wrap;}
+  .tab{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    font-size:13px;
+    font-weight:500;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .tab.active{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    padding:9px 16px;
+    border-radius:7px;
+    border:1px solid var(--royal);
+    background:var(--royal);
+    color:#fff;
+    cursor:pointer;
+  }
+  .btn:hover{background:var(--royal-light);}
+  .btn.ghost{
+    background:#fff;
+    color:var(--royal);
+  }
+  .btn.ghost:hover{background:#EEF3FB;}
+  .btn.danger{border-color:var(--danger);color:var(--danger);background:#fff;}
+  .btn.danger:hover{background:var(--danger-bg);}
+  .save-status{
+    font-size:12px;
+    color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace;
+    display:flex;align-items:center;gap:6px;
+  }
+  .save-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);}
+
+  /* ---------- Table ---------- */
+  .table-scroll{
+    overflow-x:auto;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:#fff;
+  }
+  table{border-collapse:collapse;width:100%;min-width:1500px;}
+  thead th{
+    position:sticky;top:0;
+    background:var(--navy);
+    color:#fff;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    text-align:left;
+    padding:10px 8px;
+    white-space:nowrap;
+    z-index:1;
+  }
+  tbody td{
+    padding:6px 8px;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+  }
+  tbody tr:hover{background:#F7F9FD;}
+  tbody tr.subtotal{background:#EEF2F9;font-weight:700;}
+  tbody tr.subtotal td{font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+  tbody tr.grandtotal{background:var(--navy);color:#fff;}
+  tbody tr.grandtotal td{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;}
+  td input, td select{
+    width:100%;
+    min-width:70px;
+    padding:6px 7px;
+    border:1px solid transparent;
+    border-radius:6px;
+    background:transparent;
+    font-size:13px;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+  }
+  td input:hover, td select:hover{border-color:var(--line);background:#fff;}
+  td input:focus, td select:focus{border-color:var(--royal-light);background:#fff;outline:none;}
+  td input[type="number"]{width:70px;}
+  td input[type="date"]{min-width:130px;}
+  .num{font-family:'JetBrains Mono',monospace;text-align:right;}
+  .pill-toggle{
+    display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;
+  }
+  .pill-toggle button{
+    border:none;background:#fff;padding:5px 10px;font-size:11.5px;font-weight:600;
+    font-family:'Inter',sans-serif;cursor:pointer;color:var(--ink-soft);
+  }
+  .pill-toggle button.on.home{background:var(--royal);color:#fff;}
+  .pill-toggle button.on.away{background:var(--gold);color:#0F2A4A;}
+  .pill-toggle button.on.yes{background:var(--ok);color:#fff;}
+  .pill-toggle button.on.no{background:var(--ink-soft);color:#fff;}
+  .trip-total{font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;}
+  .del-btn{
+    border:none;background:transparent;color:var(--danger);cursor:pointer;
+    font-size:15px;padding:4px 6px;line-height:1;
+  }
+  .del-btn:hover{background:var(--danger-bg);border-radius:6px;}
+
+  .empty{
+    padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:14px;
+  }
+  .foot-note{
+    font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.5;
+  }
+  .foot-note b{color:var(--ink);}
+  footer.legal{margin-top:40px;font-size:11.5px;color:var(--ink-soft);text-align:center;}
+
+  @media (max-width:720px){
+    header.top{padding:22px 14px 18px;}
+    .wrap{padding:0 12px 40px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">Shorter University &middot; Conference Carolinas &middot; NCAA DII</p>
+    <h1>Wrestling Travel &amp; Budget Planner</h1>
+    <p class="sub">315 Shorter Ave NW, Rome, GA 30165</p>
+    <div class="scoreboard">
+      <div class="score-cell">
+        <div class="score-label">Season Budget</div>
+        <div class="score-value small" id="sb-budget">$0</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Estimated Total</div>
+        <div class="score-value" id="sb-estimated">$0</div>
+      </div>
+      <div class="score-cell remaining">
+        <div class="score-label">Remaining</div>
+        <div class="score-value" id="sb-remaining">$0</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Total Trips</div>
+        <div class="score-value" id="sb-trips">0</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-label">Total Mileage</div>
+        <div class="score-value small" id="sb-mileage">0</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="settings">
+    <div class="field">
+      <label for="set-budget">Season Budget ($)</label>
+      <input type="number" id="set-budget" min="0" step="100">
+    </div>
+    <div class="field">
+      <label for="set-perdiem">Per Diem Rate ($ / person / day)</label>
+      <input type="number" id="set-perdiem" min="0" step="1">
+      <div class="hint">Baseline $25. Applies to every trip below.</div>
+    </div>
+    <div class="field">
+      <label for="set-officials">Default Home Officials Fee ($)</label>
+      <input type="number" id="set-officials" min="0" step="5">
+      <div class="hint">Auto-fills when a trip is Home + Dual meet.</div>
+    </div>
+    <div class="field">
+      <label for="set-mileagerate">Fuel/Van Cost per Mile ($, optional)</label>
+      <input type="number" id="set-mileagerate" min="0" step="0.01">
+      <div class="hint">Leave 0 to just track mileage without costing it.</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="tab active" data-season-tab="All">All Trips</button>
+      <button class="tab" data-season-tab="Regular">Regular Season</button>
+      <button class="tab" data-season-tab="Postseason">Postseason</button>
+    </div>
+    <div class="toolbar-left">
+      <button class="btn" id="add-trip">+ Add Trip</button>
+      <button class="btn ghost" id="export-csv">Export CSV</button>
+      <button class="btn danger" id="reset-all">Reset Season</button>
+      <span class="save-status"><span class="save-dot" id="save-dot"></span><span id="save-text">Saved</span></span>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Season</th>
+          <th>Date</th>
+          <th>Opponent</th>
+          <th>Location</th>
+          <th>Meet Type</th>
+          <th>Home / Away</th>
+          <th>Mileage (RT)</th>
+          <th>Overnight?</th>
+          <th># Rooms</th>
+          <th>Nights</th>
+          <th>Room Rate</th>
+          <th>Lodging</th>
+          <th>Officials / Entry Fee</th>
+          <th>Headcount</th>
+          <th>Travel Days</th>
+          <th>Meals (Per Diem)</th>
+          <th>Trip Total</th>
+        </tr>
+      </thead>
+      <tbody id="trip-body"></tbody>
+    </table>
+  </div>
+
+  <p class="foot-note">
+    <b>Mileage note:</b> round-trip mileage for each Conference Carolinas opponent is a straight-line driving estimate from Rome, GA, not a measured figure. Check it against Google or Apple Maps before you finalize a budget, then adjust the field, it's fully editable. Room rates are placeholders based on the old FY24 template ($100&ndash;$115) and should be swapped for your actual quoted or historical rate per hotel.
+  </p>
+
+  <footer class="legal">Data saves automatically to this artifact. Use Export CSV to back up a copy for your athletic department file.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const CC_SCHOOLS = [
+    {name:"UNC Pembroke",       city:"Pembroke, NC",         miles:660, rate:110},
+    {name:"Belmont Abbey",      city:"Belmont, NC",          miles:460, rate:110},
+    {name:"Newberry",           city:"Newberry, SC",         miles:360, rate:105},
+    {name:"Mount Olive",        city:"Mount Olive, NC",      miles:760, rate:110},
+    {name:"Ferrum",             city:"Ferrum, VA",           miles:660, rate:105},
+    {name:"Coker",              city:"Hartsville, SC",       miles:460, rate:105},
+    {name:"Allen",              city:"Columbia, SC",         miles:400, rate:115},
+    {name:"Lander",             city:"Greenwood, SC",        miles:300, rate:105},
+    {name:"Montevallo",         city:"Montevallo, AL",       miles:220, rate:105},
+    {name:"King",               city:"Bristol, TN",          miles:360, rate:105},
+    {name:"Emmanuel",           city:"Franklin Springs, GA", miles:120, rate:100},
+    {name:"Bluefield State",    city:"Bluefield, WV",        miles:760, rate:110},
+    {name:"Lincoln Memorial",   city:"Harrogate, TN",        miles:400, rate:105},
+    {name:"Emory & Henry",      city:"Emory, VA",            miles:520, rate:105},
+    {name:"Other / Non-Conf.",  city:"",                     miles:0,   rate:110},
+  ];
+
+  const DEFAULT_SETTINGS = { budget:18000, perDiem:25, homeOfficialsFee:330, mileageRate:0 };
+  let settings = {...DEFAULT_SETTINGS};
+  let trips = [];
+  let activeTab = "All";
+  let saveTimer = null;
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const money = n => "$" + (Math.round((n||0)*100)/100).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+  const uid = () => 't' + Math.random().toString(36).slice(2,10);
+
+  function newTrip(){
+    return {
+      id: uid(), season:"Regular", date:"", opponent:"", location:"",
+      meetType:"Dual", homeAway:"Away", mileage:0, overnight:true,
+      rooms:2, nights:1, roomRate:110, fee:0, headcount:18, travelDays:1
+    };
+  }
+
+  function tripCosts(t){
+    const lodging = t.overnight ? (Number(t.rooms)||0) * (Number(t.nights)||0) * (Number(t.roomRate)||0) : 0;
+    const meals = (Number(t.headcount)||0) * (Number(t.travelDays)||0) * (Number(settings.perDiem)||0);
+    const fuel = (Number(t.mileage)||0) * (Number(settings.mileageRate)||0);
+    const fee = Number(t.fee)||0;
+    return { lodging, meals, fuel, fee, total: lodging+meals+fuel+fee };
+  }
+
+  /* ---------- Persistence ---------- */
+  async function load(){
+    try{
+      const s = await window.storage.get('wrestling-settings', false);
+      if(s && s.value) settings = {...DEFAULT_SETTINGS, ...JSON.parse(s.value)};
+    }catch(e){ /* no saved settings yet */ }
+    try{
+      const t = await window.storage.get('wrestling-trips', false);
+      if(t && t.value) trips = JSON.parse(t.value);
+    }catch(e){ trips = []; }
+    if(!trips.length){
+      // seed with one blank example row so the table isn't intimidating on first open
+      trips.push(newTrip());
+    }
+  }
+
+  function scheduleSave(){
+    const dot = $('#save-dot'), txt = $('#save-text');
+    dot.style.background = '#C9A227';
+    txt.textContent = 'Saving…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try{
+        await window.storage.set('wrestling-settings', JSON.stringify(settings), false);
+        await window.storage.set('wrestling-trips', JSON.stringify(trips), false);
+        dot.style.background = '#1E6B4D';
+        txt.textContent = 'Saved';
+      }catch(e){
+        dot.style.background = '#B3261E';
+        txt.textContent = 'Save failed';
+      }
+    }, 400);
+  }
+
+  /* ---------- Rendering ---------- */
+  function schoolOptions(selected){
+    return CC_SCHOOLS.map(s =>
+      `<option value="${s.name}" ${s.name===selected?'selected':''}>${s.name}</option>`
+    ).join('') + `<option value="__custom__" ${!CC_SCHOOLS.some(s=>s.name===selected)&&selected?'selected':'' }>Custom / Type Below</option>`;
+  }
+
+  function renderSettings(){
+    $('#set-budget').value = settings.budget;
+    $('#set-perdiem').value = settings.perDiem;
+    $('#set-officials').value = settings.homeOfficialsFee;
+    $('#set-mileagerate').value = settings.mileageRate;
+  }
+
+  function rowHtml(t){
+    const c = tripCosts(t);
+    const isCustomOpp = t.opponent && !CC_SCHOOLS.some(s=>s.name===t.opponent);
+    return `
+    <tr data-id="${t.id}">
+      <td><button class="del-btn" data-action="delete" title="Remove trip">✕</button></td>
+      <td>
+        <select data-field="season">
+          <option value="Regular" ${t.season==='Regular'?'selected':''}>Regular</option>
+          <option value="Postseason" ${t.season==='Postseason'?'selected':''}>Postseason</option>
+        </select>
+      </td>
+      <td><input type="date" data-field="date" value="${t.date||''}"></td>
+      <td>
+        <select data-field="opponent-select">${schoolOptions(t.opponent)}</select>
+        ${isCustomOpp || t.opponent==='' ? `<input type="text" data-field="opponent" placeholder="Opponent / Event name" value="${t.opponent||''}" style="margin-top:3px;">` : ''}
+      </td>
+      <td><input type="text" data-field="location" placeholder="City, ST" value="${t.location||''}"></td>
+      <td>
+        <select data-field="meetType">
+          <option value="Dual" ${t.meetType==='Dual'?'selected':''}>Dual Meet</option>
+          <option value="Tournament" ${t.meetType==='Tournament'?'selected':''}>Tournament</option>
+          <option value="Other" ${t.meetType==='Other'?'selected':''}>Other</option>
+        </select>
+      </td>
+      <td>
+        <div class="pill-toggle">
+          <button data-action="home" class="${t.homeAway==='Home'?'on home':''}">HOME</button>
+          <button data-action="away" class="${t.homeAway==='Away'?'on away':''}">AWAY</button>
+        </div>
+      </td>
+      <td><input type="number" min="0" step="1" data-field="mileage" value="${t.mileage}" class="num"></td>
+      <td>
+        <div class="pill-toggle">
+          <button data-action="overnight-yes" class="${t.overnight?'on yes':''}">YES</button>
+          <button data-action="overnight-no" class="${!t.overnight?'on no':''}">NO</button>
+        </div>
+      </td>
+      <td><input type="number" min="0" step="1" data-field="rooms" value="${t.rooms}" class="num" ${t.overnight?'':'disabled'}></td>
+      <td><input type="number" min="0" step="1" data-field="nights" value="${t.nights}" class="num" ${t.overnight?'':'disabled'}></td>
+      <td><input type="number" min="0" step="1" data-field="roomRate" value="${t.roomRate}" class="num" ${t.overnight?'':'disabled'}></td>
+      <td class="num">${money(c.lodging)}</td>
+      <td><input type="number" min="0" step="5" data-field="fee" value="${t.fee}" class="num"></td>
+      <td><input type="number" min="0" step="1" data-field="headcount" value="${t.headcount}" class="num"></td>
+      <td><input type="number" min="0" step="0.5" data-field="travelDays" value="${t.travelDays}" class="num"></td>
+      <td class="num">${money(c.meals)}</td>
+      <td class="trip-total">${money(c.total)}</td>
+    </tr>`;
+  }
+
+  function subtotalRow(label, list){
+    const sums = list.reduce((a,t)=>{
+      const c = tripCosts(t);
+      a.mileage += Number(t.mileage)||0;
+      a.lodging += c.lodging; a.fee += c.fee; a.meals += c.meals; a.total += c.total;
+      return a;
+    }, {mileage:0,lodging:0,fee:0,meals:0,total:0});
+    return `
+    <tr class="subtotal">
+      <td colspan="7">${label} (${list.length} trip${list.length===1?'':'s'})</td>
+      <td class="num">${sums.mileage.toLocaleString()}</td>
+      <td colspan="3"></td>
+      <td class="num">${money(sums.lodging)}</td>
+      <td class="num">${money(sums.fee)}</td>
+      <td colspan="2"></td>
+      <td class="num">${money(sums.meals)}</td>
+      <td class="num">${money(sums.total)}</td>
+    </tr>`;
+  }
+
+  function render(){
+    renderSettings();
+
+    const filtered = activeTab==='All' ? trips : trips.filter(t=>t.season===activeTab);
+    const body = $('#trip-body');
+
+    if(!filtered.length){
+      body.innerHTML = `<tr><td colspan="18" class="empty">No trips yet. Click “+ Add Trip” to build your schedule.</td></tr>`;
+    } else {
+      const sorted = [...filtered].sort((a,b)=> (a.date||'9999').localeCompare(b.date||'9999'));
+      let html = sorted.map(rowHtml).join('');
+      if(activeTab==='All'){
+        const reg = trips.filter(t=>t.season==='Regular');
+        const post = trips.filter(t=>t.season==='Postseason');
+        if(reg.length) html += subtotalRow('Regular Season Subtotal', reg);
+        if(post.length) html += subtotalRow('Postseason Subtotal', post);
+      }
+      const grand = tripCosts;
+      const totals = trips.reduce((a,t)=>{
+        const c = tripCosts(t); a.total += c.total; return a;
+      },{total:0});
+      html += `<tr class="grandtotal"><td colspan="17">SEASON TOTAL — ALL TRIPS</td><td class="num">${money(totals.total)}</td></tr>`;
+      body.innerHTML = html;
+    }
+
+    // Scoreboard
+    const totalEstimated = trips.reduce((s,t)=> s + tripCosts(t).total, 0);
+    const totalMileage = trips.reduce((s,t)=> s + (Number(t.mileage)||0), 0);
+    const remaining = (Number(settings.budget)||0) - totalEstimated;
+    $('#sb-budget').textContent = money(settings.budget);
+    $('#sb-estimated').textContent = money(totalEstimated);
+    $('#sb-trips').textContent = trips.length;
+    $('#sb-mileage').textContent = totalMileage.toLocaleString();
+    const remEl = $('#sb-remaining');
+    remEl.textContent = money(remaining);
+    remEl.className = 'score-value ' + (remaining < 0 ? 'neg' : 'pos');
+
+    $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.seasonTab===activeTab));
+  }
+
+  /* ---------- Event wiring ---------- */
+  function findTrip(id){ return trips.find(t=>t.id===id); }
+
+  document.addEventListener('input', e=>{
+    const row = e.target.closest('tr[data-id]');
+    if(row){
+      const t = findTrip(row.dataset.id);
+      if(!t) return;
+      const field = e.target.dataset.field;
+      if(field==='opponent-select'){
+        if(e.target.value==='__custom__'){ t.opponent=''; render(); scheduleSave(); return; }
+        const school = CC_SCHOOLS.find(s=>s.name===e.target.value);
+        t.opponent = school.name;
+        if(t.homeAway==='Away'){
+          t.location = school.city;
+          t.mileage = school.miles;
+          t.roomRate = school.rate;
+        }
+        render(); scheduleSave(); return;
+      }
+      if(field==='opponent'){ t.opponent = e.target.value; render(); scheduleSave(); return; }
+      if(!field) return;
+      const numeric = ['mileage','rooms','nights','roomRate','fee','headcount','travelDays'];
+      t[field] = numeric.includes(field) ? Number(e.target.value) : e.target.value;
+      render(); scheduleSave();
+      return;
+    }
+    if(e.target.id==='set-budget'){ settings.budget = Number(e.target.value); render(); scheduleSave(); }
+    if(e.target.id==='set-perdiem'){ settings.perDiem = Number(e.target.value); render(); scheduleSave(); }
+    if(e.target.id==='set-officials'){ settings.homeOfficialsFee = Number(e.target.value); render(); scheduleSave(); }
+    if(e.target.id==='set-mileagerate'){ settings.mileageRate = Number(e.target.value); render(); scheduleSave(); }
+  });
+
+  document.addEventListener('click', e=>{
+    const delBtn = e.target.closest('[data-action="delete"]');
+    if(delBtn){
+      const row = delBtn.closest('tr[data-id]');
+      trips = trips.filter(t=>t.id!==row.dataset.id);
+      render(); scheduleSave(); return;
+    }
+    const homeAwayBtn = e.target.closest('[data-action="home"],[data-action="away"]');
+    if(homeAwayBtn){
+      const row = homeAwayBtn.closest('tr[data-id]');
+      const t = findTrip(row.dataset.id);
+      const goingHome = homeAwayBtn.dataset.action==='home';
+      t.homeAway = goingHome ? 'Home' : 'Away';
+      if(goingHome){
+        t.location = 'Rome, GA (Home)';
+        t.mileage = 0;
+        t.overnight = false;
+        t.fee = t.meetType==='Dual' ? Number(settings.homeOfficialsFee)||0 : t.fee;
+      } else {
+        t.fee = 0;
+        const school = CC_SCHOOLS.find(s=>s.name===t.opponent);
+        if(school){ t.location = school.city; t.mileage = school.miles; t.roomRate = school.rate; }
+        t.overnight = true;
+      }
+      render(); scheduleSave(); return;
+    }
+    const overnightBtn = e.target.closest('[data-action="overnight-yes"],[data-action="overnight-no"]');
+    if(overnightBtn){
+      const row = overnightBtn.closest('tr[data-id]');
+      const t = findTrip(row.dataset.id);
+      t.overnight = overnightBtn.dataset.action==='overnight-yes';
+      render(); scheduleSave(); return;
+    }
+    if(e.target.id==='add-trip'){
+      const t = newTrip();
+      if(activeTab==='Postseason') t.season='Postseason';
+      trips.push(t);
+      render(); scheduleSave();
+      return;
+    }
+    if(e.target.id==='reset-all'){
+      if(confirm('This clears every trip for the season. This cannot be undone. Continue?')){
+        trips = [newTrip()];
+        render(); scheduleSave();
+      }
+      return;
+    }
+    if(e.target.id==='export-csv'){
+      exportCSV();
+      return;
+    }
+    const tabBtn = e.target.closest('[data-season-tab]');
+    if(tabBtn){
+      activeTab = tabBtn.dataset.seasonTab;
+      render();
+      return;
+    }
+  });
+
+  function exportCSV(){
+    const headers = ["Season","Date","Opponent","Location","Meet Type","Home/Away","Mileage RT","Overnight","Rooms","Nights","Room Rate","Lodging","Officials/Entry Fee","Headcount","Travel Days","Meals","Trip Total"];
+    const rows = trips.map(t=>{
+      const c = tripCosts(t);
+      return [t.season,t.date,t.opponent,t.location,t.meetType,t.homeAway,t.mileage,t.overnight?'Yes':'No',t.rooms,t.nights,t.roomRate,c.lodging.toFixed(2),c.fee.toFixed(2),t.headcount,t.travelDays,c.meals.toFixed(2),c.total.toFixed(2)];
+    });
+    const csv = [headers, ...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'shorter_wrestling_travel_budget.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  /* ---------- Init ---------- */
+  (async function init(){
+    await load();
+    render();
+  })();
+
+})();
+</script>
+</body>
+</html>
